@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giresun FPS</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="blocker">
+      <div id="instructions">
+        <h1>Giresun FPS</h1>
+        <p>Giresun Kalesi — CS tarzı hareket</p>
+        <p class="hint">Başlamak için tıkla</p>
+        <ul>
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> İlerle / geri / strafe</li>
+          <li><kbd>Space</kbd> Zıpla</li>
+          <li><kbd>Shift</kbd> Sessiz yürü</li>
+          <li><kbd>LMB</kbd> Ateş — kaledeki kırmızı botları vur</li>
+          <li><kbd>R</kbd> Şarjör değiştir</li>
+          <li><kbd>Esc</kbd> İmleci serbest bırak</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="hud">
+      <div id="crosshair" aria-hidden="true">
+        <span class="ch ch-top"></span>
+        <span class="ch ch-bottom"></span>
+        <span class="ch ch-left"></span>
+        <span class="ch ch-right"></span>
+        <span class="ch-dot"></span>
+      </div>
+
+      <div id="hud-hp">
+        <span class="hud-label">Sağlık</span>
+        <span id="hp">HP: 100</span>
+      </div>
+
+      <div id="hud-ammo">
+        <span class="hud-label">Mermi</span>
+        <span id="ammo">30 / 90</span>
+      </div>
+
+      <div id="walk-state">YÜRÜME</div>
+    </div>
+
+    <canvas id="game"></canvas>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

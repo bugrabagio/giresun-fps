@@ -1,0 +1,241 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f14;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #e8eef5;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#blocker {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, rgba(20, 40, 60, 0.55), rgba(5, 8, 12, 0.92)),
+    linear-gradient(180deg, #101820, #05080c);
+  cursor: pointer;
+}
+
+#instructions {
+  text-align: center;
+  max-width: 440px;
+  padding: 2rem;
+}
+
+#instructions h1 {
+  font-size: 2.4rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+#instructions p {
+  opacity: 0.85;
+  margin-bottom: 0.35rem;
+}
+
+#instructions .hint {
+  margin: 1.25rem 0;
+  font-size: 1.1rem;
+  color: #7ec8ff;
+}
+
+#instructions ul {
+  list-style: none;
+  margin-top: 1rem;
+  text-align: left;
+  display: inline-block;
+}
+
+#instructions li {
+  margin: 0.4rem 0;
+  opacity: 0.9;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6rem;
+  padding: 0.15rem 0.4rem;
+  margin-right: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#hud.visible {
+  opacity: 1;
+}
+
+/* Sabit CS tarzı crosshair — ekran ortası */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%);
+}
+
+.ch {
+  position: absolute;
+  background: rgba(0, 255, 120, 0.9);
+  box-shadow: 0 0 1px #000;
+  transition: transform 0.06s ease-out, background 0.06s ease-out;
+}
+
+.ch-top,
+.ch-bottom {
+  left: -1px;
+  width: 2px;
+  height: 8px;
+}
+
+.ch-top {
+  top: -14px;
+}
+
+.ch-bottom {
+  top: 6px;
+}
+
+.ch-left,
+.ch-right {
+  top: -1px;
+  width: 8px;
+  height: 2px;
+}
+
+.ch-left {
+  left: -14px;
+}
+
+.ch-right {
+  left: 6px;
+}
+
+.ch-dot {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  background: rgba(0, 255, 120, 0.95);
+  box-shadow: 0 0 1px #000;
+}
+
+#crosshair.firing .ch-top {
+  transform: translateY(-5px);
+  background: #fff7a0;
+}
+
+#crosshair.firing .ch-bottom {
+  transform: translateY(5px);
+  background: #fff7a0;
+}
+
+#crosshair.firing .ch-left {
+  transform: translateX(-5px);
+  background: #fff7a0;
+}
+
+#crosshair.firing .ch-right {
+  transform: translateX(5px);
+  background: #fff7a0;
+}
+
+#crosshair.firing .ch-dot {
+  background: #fff;
+}
+
+/* Sol alt — sağlık */
+#hud-hp {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+#hud-hp #hp {
+  color: #7dff9a;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Sağ alt — mermi */
+#hud-ammo {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+#hud-ammo #ammo {
+  color: #ffe08a;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  color: #e8eef5;
+}
+
+#walk-state {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  color: #9ec9ff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+#walk-state.active {
+  opacity: 1;
+}
